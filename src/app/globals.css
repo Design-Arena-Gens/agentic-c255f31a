@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --glow-primary: rgba(56, 189, 248, 0.7);
+  --glow-secondary: rgba(236, 72, 153, 0.6);
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(148, 163, 184, 0.2);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 min-h-screen;
+  background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.1), transparent 50%),
+    radial-gradient(circle at 80% 0%, rgba(236, 72, 153, 0.12), transparent 55%),
+    radial-gradient(circle at 50% 80%, rgba(234, 179, 8, 0.08), transparent 50%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 1));
+}
+
+.glass-panel {
+  @apply backdrop-blur-xl border border-slate-700/40 bg-slate-800/40 shadow-xl;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glow-ring {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(56, 189, 248, 0.8), rgba(236, 72, 153, 0.8), rgba(234, 179, 8, 0.7));
+  z-index: -2;
+  animation: rotate 12s linear infinite;
+  filter: blur(14px);
+  opacity: 0.85;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.8), rgba(236, 72, 153, 0.8));
+  border-radius: 999px;
+}
